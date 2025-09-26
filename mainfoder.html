@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>College Event Management</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      background-color: #003366;
+      padding: 1rem 2rem;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .navbar nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .navbar nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                  url('https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      background-color: #ff6600;
+      color: white;
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: #e65c00;
+    }
+
+    /* Events Section */
+    .events {
+      padding: 60px 20px;
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .events h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .event-card {
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .event-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .event-card-content {
+      padding: 1rem;
+    }
+
+    .event-card-content h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .event-card-content p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .event-card-content a.btn {
+      display: inline-block;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #003366;
+      color: white;
+      text-align: center;
+      padding: 1rem 0;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .navbar nav a {
+        display: block;
+        margin: 10px 0;
+      }
+    }
+
+    /* Modal Styles */
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 50;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 8px;
+      max-width: 400px;
+      width: 100%;
+      padding: 2rem;
+      position: relative;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .modal-content h2 {
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .modal-content input[type="text"],
+    .modal-content input[type="email"],
+    .modal-content input[type="password"],
+    .modal-content textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin: 0.5rem 0 1rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      resize: vertical;
+    }
+
+    .modal-content .btn {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 5px;
+      background-color: #003366;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .modal-content .btn:hover {
+      background-color: #0055aa;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .toggle-link {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .toggle-link a {
+      color: #003366;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* Calendar modal iframe */
+    .calendar-iframe {
+      width: 100%;
+      height: 70vh;
+      border: none;
+      border-radius: 8px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="navbar">
+      <div class="logo"> TKR College Events...!</div>
+      <nav>
+        <a onclick="scrollToSection('events')">Events</a>
+        <a onclick="openModal('loginModal')">Login/Register</a>
+        <a onclick="openModal('contactModal')">Contact</a>
+        <a onclick="openModal('calendarModal')">Calendar</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Discover Campus Events</h1>
+    <p>Stay connected with college life. Register, participate, and have fun!</p>
+
+  </section>
+
+  <!-- Events Section -->
+  <section class="events" id="events">
+    <h2>Upcoming Events</h2>
+    <div class="event-grid">
+      <div class="event-card" onclick="alert('Register for Tech Talk 2025!')">
+        <img src="image.png" alt="Tech Talk">
+        <div class="event-card-content">
+          <h3>Tech Talk 2025</h3>
+          <p>Join top speakers in a discussion on the future of AI and ML in education.</p>
+          <button class="btn" onclick="event.stopPropagation(); alert('Register for Tech Talk 2025!')"><a href="register.html">Register</a>
+</button>
+        </div>
+      </div>
+
+      <div class="event-card" onclick="alert('Register for Cultural Fest!')">
+        <img src="image copy.png" alt="Cultural Fest">
+        <div class="event-card-content">
+          <h3>Cultural Fest</h3>
+          <p>Enjoy performances, exhibitions, and food from diverse cultures on campus.</p>
+          <button class="btn" onclick="event.stopPropagation(); alert('Register for Cultural Fest!')"><a href="register.html">Register</a></button>
+        </div>
+      </div>
+
+      <div class="event-card" onclick="alert('Register for 24-Hour Hackathon!')">
+        <img src="image copy 3.png" alt="Hackathon">
+        <div class="event-card-content">
+          <h3>24-Hour Hackathon</h3>
+          <p>Compete with the best developers to build solutions in just 24 hours!</p>
+          <button class="btn" onclick="event.stopPropagation(); alert('Register for 24-Hour Hackathon!')"><a href="register.html">Register</a>
+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 CollegeEvents. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Login/Register Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+
+      <!-- Login Form -->
+      <div id="login-form">
+        <h2>Login</h2>
+        <input type="email" placeholder="Email" required />
+        <input type="password" placeholder="Password" required
